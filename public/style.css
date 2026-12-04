@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 15px system-ui;
+    color: #18334a;
+    background: #f1f5f9;
+    display: flex;
+    min-height: 100vh;
+}
+
+aside {
+    width: 230px;
+    background: #142e43;
+    color: white;
+    padding: 26px 18px;
+    flex-shrink: 0;
+}
+
+aside h1 {
+    margin: 0;
+    color: #83e0d0;
+}
+
+aside p {
+    color: #b1c7d5;
+}
+
+nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: white;
+    border: 0;
+    margin: 5px 0;
+}
+
+nav button.selected {
+    background: #27546a;
+}
+
+main {
+    padding: 28px;
+    flex: 1;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+header span {
+    color: #60788b;
+}
+
+section {
+    background: white;
+    border: 1px solid #dce5ed;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 15px;
+    overflow: auto;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    background: #146e70;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font: inherit;
+}
+
+button.danger {
+    background: #a23b47;
+}
+
+input,select {
+    font: inherit;
+    padding: 9px;
+    border: 1px solid #b6c7d4;
+    border-radius: 6px;
+    background: white;
+    max-width: 100%;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+}
+
+th,td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e4ebf0;
+}
+
+th {
+    color: #60788b;
+    font-size: 13px;
+}
+
+td button {
+    margin: 2px;
+    padding: 7px 9px;
+}
+
+dialog {
+    border: 0;
+    border-radius: 14px;
+    width: min(550px,94vw);
+    box-shadow: 0 10px 50px #0004;
+}
+
+dialog::backdrop {
+    background: #142e4377;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 9px 0;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#message {
+    color: #a23b47;
+    min-height: 20px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+@media(max-width:700px) {
+    body {
+        display: block;
+    }
+
+    aside {
+        width: 100%;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    header {
+        display: block;
+    }
+
+}

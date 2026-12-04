@@ -1,0 +1,60 @@
+Table room_types {
+    id integer [pk, increment]
+    name text [unique]
+    capacity integer
+    rate decimal(10,2)
+}
+
+Table rooms {
+    id integer [pk, increment]
+    number text [unique]
+    type_id integer
+    floor integer
+    active boolean
+}
+
+Table guests {
+    id integer [pk, increment]
+    full_name text
+    phone text
+    email text [unique]
+}
+
+Table bookings {
+    id integer [pk, increment]
+    guest_id integer
+    room_id integer
+    check_in date
+    check_out date
+    status text
+    nightly_rate decimal(10,2)
+}
+
+Table payments {
+    id integer [pk, increment]
+    booking_id integer
+    amount decimal(10,2)
+    paid_at date
+    method text
+}
+
+Table services {
+    id integer [pk, increment]
+    name text [unique]
+    price decimal(10,2)
+}
+
+Table booking_services {
+    id integer [pk, increment]
+    booking_id integer
+    service_id integer
+    quantity integer
+    unit_price decimal(10,2)
+}
+
+Ref: rooms.type_id > room_types.id
+Ref: bookings.room_id > rooms.id
+Ref: bookings.guest_id > guests.id
+Ref: payments.booking_id > bookings.id
+Ref: booking_services.booking_id > bookings.id
+Ref: booking_services.service_id > services.id
